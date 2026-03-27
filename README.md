@@ -1,5 +1,8 @@
 # SDUI Fintech Demo: Server-Driven UI Playground
 
+<img width="1248" height="889" alt="image" src="https://github.com/user-attachments/assets/7a5f47ff-ba89-4755-8cea-8bb6011634de" />
+
+
 이 프로젝트는 **Server-Driven UI (SDUI)** 아키텍처를 실습하고 테스트할 수 있는 핀테크 애플리케이션 데모입니다. 서버에서 내려주는 JSON 스키마를 통해 앱의 레이아웃과 UI 컴포넌트를 실시간으로 제어하는 핵심 원리를 보여줍니다.
 
 ## 주요 기능

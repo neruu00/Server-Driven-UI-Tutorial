@@ -1,68 +1,53 @@
-# Next.js Boilerplate
+# SDUI Fintech Demo: Server-Driven UI Playground
 
-This is a Next.js boilerplate designed to help you quickly start developing web applications based on a modern tech stack.
+이 프로젝트는 **Server-Driven UI (SDUI)** 아키텍처를 실습하고 테스트할 수 있는 핀테크 애플리케이션 데모입니다. 서버에서 내려주는 JSON 스키마를 통해 앱의 레이아웃과 UI 컴포넌트를 실시간으로 제어하는 핵심 원리를 보여줍니다.
 
-### Features
+## 주요 기능
 
-  - **Next.js 15+** with App Router
-  - **React 19+**  JavaScript library for component-based architecture.
-  - **TypeScript** for type safety
-  - **Tailwind CSS** for utility-first styling
-  - **Turbopack** for fast development speed
-  - **ESLint & Prettier** for strict code conventions and auto-formatting on save
-  - **Absolute Imports** using the `@/*` path alias
+- **실시간 SDUI 렌더링**: 서버에서 정의한 JSON 구조에 따라 화면이 동적으로 빌드됩니다.
+- **Monaco 기반 JSON 에디터**: VS Code와 동일한 엔진을 사용하여 SDUI 데이터를 실시간으로 편집하고 화면에 즉각 반영할 수 있습니다.
+- **모바일 디바이스 목업**: 실제 스마트폰(iPhone 규격) 환경에서의 UI를 시뮬레이션합니다.
+- **중첩(Nested) 컴포넌트 지원**: 컴포넌트 내부에 또 다른 SDUI 컴포넌트를 조립할 수 있는 유연한 구조를 가집니다. (예: `BalanceCard` 내부의 동적 버튼)
+- **컴포넌트 스니펫 삽입**: 에디터 상단 버튼을 통해 새로운 UI 블록을 손쉽게 추가할 수 있습니다.
 
-### Getting Started
+## 기술 스택
 
-Here is how to start a project using this boilerplate.
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Editor**: [@monaco-editor/react](https://www.npmjs.com/package/@monaco-editor/react)
 
-#### 1. Project Initialization
+## 프로젝트 구조
 
-Follow the instructions below to complete the initial setup.
-
-```bash
-# 1. Clone the repository and navigate into the folder.
-git clone https://github.com/Woolegend/Next-js-Boilerplate.git new-next-app
-cd new-next-app
-
-# 2. (Required) Run the interactive setup script.
-npm run setup
+```text
+src/
+├── app/
+│   └── page.tsx           # 메인 진입점 및 레이아웃 관리
+├── components/
+│   ├── sdui/              # SDUI 핵심 컴포넌트 및 추상화 레이어
+│   │   ├── SduiRenderer.tsx  # 데이터-컴포넌트 매핑 및 동적 렌더링 엔진
+│   │   └── ... (Header, BalanceCard, Button 등 개별 위젯)
+│   ├── MobileDeviceMockup.tsx # 모바일 기기 시뮬레이터 UI
+│   └── SduiEditor.tsx        # Monaco 기반 실시간 JSON 편집 컴포넌트
+└── mocks/
+    └── sdui.ts            # 초기 SDUI Mock 데이터 스키마
 ```
 
-The `npm run setup` command automatically performs the following tasks:
+## 시작하기
 
-  - Create `.env.local`
-  - Performs a clean installation of project dependencies (`node_modules`).
-  - Deletes the boilerplate's existing Git history and creates a fresh initial commit for your project.
+### 1. 패키지 설치
+```bash
+pnpm install
+```
 
-### Recommended VS Code Extensions
+### 2. 개발 서버 실행
+```bash
+pnpm dev
+```
+이후 `http://localhost:3000`에 접속하여 실시간 에디터를 테스트해보세요.
 
-For the best development experience, we recommend installing the following VS Code extensions.
-: Open Quick Open (`cmd` or `ctrl` + `p`) and paste the following commands.
+## 사용 방법
 
-  - **Prettier - Code formatter**
-    ```
-    ext install esbenp.prettier-vscode
-    ```
-  - **ESLint**
-    ```
-    ext install dbaeumer.vscode-eslint
-    ```
-  - **Tailwind CSS IntelliSense**
-    ```
-    ext install bradlc.vscode-tailwindcss
-    ```
-
-### Available Scripts
-
-These are the main commands available in this boilerplate.
-
-  - `npm run dev`: Runs the Next.js application in development mode (with Turbopack enabled).
-  - `npm run build`: Builds the application for production.
-  - `npm run start`: Starts the built production server.
-  - `npm run lint`: Checks for code style issues using ESLint.
-  - `npm run lint:fix`: Automatically fixes fixable ESLint and formatting issues.
-  - `npm run setup`: **(Run once)** Performs all the initial setup tasks to start your project.
-
-### License
-This project is licensed under the MIT License. See the [LICENSE](https://opensource.org/license/MIT) file for details.
+1.  좌측 하단 목업에서 현재 렌더링된 스마트폰 화면을 확인합니다.
+2.  우측 **SDUI JSON 코어 에디터**에서 원하는 컴포넌트의 속성(`props`)이나 순서를 변경합니다.
+3.  상단의 **[+ Header]**, **[+ BalanceCard]** 버튼을 눌러 새로운 컴포넌트를 배열 끝에 추가해봅니다.
+4.  **[화면에 반영하기]** 버튼을 클릭하면 수정한 내용이 즉시 좌측 화면에 렌더링됩니다.

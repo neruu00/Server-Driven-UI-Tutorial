@@ -1,6 +1,6 @@
 export default function TransactionList({ transactions }: any) {
   return (
-    <div className="px-2 bg-white mx-4 rounded-2xl shadow-sm mb-6 mt-2 pb-2 pt-2">
+    <div className="px-2 bg-white rounded-2xl shadow-sm mb-6 mt-2 pb-2 pt-2">
       {transactions.map((tx: any, idx: number) => (
         <div key={tx.id} className="flex justify-between items-center p-4 hover:bg-gray-50 transition-colors rounded-xl cursor-pointer">
           <div className="flex items-center gap-4">

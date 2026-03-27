@@ -1,7 +1,7 @@
 export default function PromoCard({ title, subtitle, imageUrl, backgroundColor }: any) {
   return (
-    <div 
-      className="mx-4 my-2 p-5 rounded-2xl flex items-center justify-between"
+    <div
+      className="my-2 p-5 rounded-2xl flex items-center justify-between"
       style={{ backgroundColor }}
     >
       <div>

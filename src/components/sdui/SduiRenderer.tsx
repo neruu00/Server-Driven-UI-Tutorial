@@ -7,11 +7,14 @@ import SectionTitle from './SectionTitle';
 import TransactionList from './TransactionList';
 import Button from './Button';
 
-// -------------------------------------------------------------
-// [2] 컴포넌트 레지스트리 (Registry) - SDUI 코어 
-// -------------------------------------------------------------
-// "타입 문자열(String)" 과 "실제 React 컴포넌트(Function)"를 연결하는 사전입니다.
-// 서버는 단순히 `{ type: "Header" }` 라고 문자열만 주고, 실제 구현체는 이 사전을 통해 찾습니다.
+
+
+/**
+ * 컴포넌트 레지스트리 (Registry)
+ * 
+ * "타입 문자열(String)" 과 "실제 React 컴포넌트(Function)"를 연결하는 사전입니다.
+ * 서버는 단순히 `{ type: "Header" }` 라고 문자열만 주고, 실제 구현체는 이 사전을 통해 찾습니다.
+ */
 const ComponentRegistry: Record<string, React.FC<any>> = {
   Header,
   BalanceCard,
@@ -22,10 +25,9 @@ const ComponentRegistry: Record<string, React.FC<any>> = {
   Button
 };
 
-// -------------------------------------------------------------
-// [3] SDUI 렌더러 (동적 렌더링 엔진)
-// -------------------------------------------------------------
 /**
+ * SDUI 렌더러 (동적 렌더링 엔진)
+ * 
  * 서버에서 받아온 컴포넌트 JSON 배열을 순회하며 매칭되는 컴포넌트를 그립니다.
  * 화면의 순서, 구성 요소 유무, 데이터 등을 클라이언트 수정 없이 서버의 응답만으로 통제하게 됩니다.
  */

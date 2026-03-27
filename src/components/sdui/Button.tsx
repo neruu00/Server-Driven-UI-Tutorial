@@ -1,4 +1,4 @@
-export default function Button({ label, theme, fullWidth }: any) {
+export default function Button({ label, theme }: any) {
   // 버튼 스타일도 통신으로 제어 가능하도록 구성
   const themeClass = theme === "light"
     ? "bg-white/20 hover:bg-white/30 text-white"

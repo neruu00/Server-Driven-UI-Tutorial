@@ -49,7 +49,6 @@ export const fetchSduiData = async () => {
               props: {
                 label: '이체하기',
                 theme: 'light',
-                fullWidth: true,
               },
             },
           ],

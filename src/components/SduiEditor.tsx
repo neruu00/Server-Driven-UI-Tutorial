@@ -60,8 +60,7 @@ const COMPONENT_TEMPLATES: Record<string, any> = {
     type: 'Button',
     props: {
       label: '새로운 버튼',
-      theme: 'light',
-      fullWidth: true
+      theme: 'blue',
     }
   }
 };
@@ -104,7 +103,7 @@ export default function SduiEditor({ initialData, onApply }: SduiEditorProps) {
         parsed.components = [];
       }
       parsed.components.push(COMPONENT_TEMPLATES[templateKey]);
-      
+
       const newJsonText = JSON.stringify(parsed, null, 2);
       setJsonText(newJsonText);
       setError(null);
@@ -115,7 +114,7 @@ export default function SduiEditor({ initialData, onApply }: SduiEditorProps) {
 
   return (
     <div className="flex flex-col w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-gray-200 h-[800px] overflow-hidden">
-      
+
       {/* 툴바 / 액션 파트 */}
       <div className="p-4 bg-gray-50 border-b border-gray-200 shrink-0">
         <div className="flex justify-between items-center mb-4">

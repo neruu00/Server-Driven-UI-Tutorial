@@ -1,3 +1,8 @@
+/**
+ * 모바일 기기 화면을 모방한 컴포넌트
+ * 
+ * 핵심 로직과는 크게 관련 없습니다.
+ */
 export default function MobileDeviceMockup({
     children,
     isLoading,
@@ -27,7 +32,6 @@ export default function MobileDeviceMockup({
                     </div>
                 </div>
 
-                {/* --- [핵심] SDUI 렌더러 --- */}
                 {/* 이 부분 영역 전체는 전적으로 pageData.components(서버 응답)에 의해 그려집니다. */}
 
                 {isLoading ? (<div className="flex-1 flex flex-col items-center justify-center text-gray-400" style={{ backgroundColor }}>
